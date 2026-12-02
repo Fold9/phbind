@@ -19,9 +19,9 @@ Given a 3D structure of a bound protein complex, `phbind`:
 2. Runs **PROPKA 3.5.1** on the bound complex, unbound target, and unbound binder to estimate per-site $\text{p}K_{a,i}^{B}$ and $\text{p}K_{a,i}^{U}$ values.
 3. Sums each titrating site's proton-linkage contribution across the $[\text{pH}_{\text{low}}, \text{pH}_{\text{high}}]$ window:
 
-$$S = \sum_{i} \left[ \log_{10}\!\left(\frac{1 + 10^{\text{p}K_{a,i}^{B} - \text{pH}_{\text{low}}}}{1 + 10^{\text{p}K_{a,i}^{U} - \text{pH}_{\text{low}}}}\right) - \log_{10}\!\left(\frac{1 + 10^{\text{p}K_{a,i}^{B} - \text{pH}_{\text{high}}}}{1 + 10^{\text{p}K_{a,i}^{U} - \text{pH}_{\text{high}}}}\right) \right]$$
+$$S = \sum_{i} \left[ \log_{10}\left(\frac{1 + 10^{\text{p}K_{a,i}^{B} - \text{pH}_{\text{low}}}}{1 + 10^{\text{p}K_{a,i}^{U} - \text{pH}_{\text{low}}}}\right) - \log_{10}\left(\frac{1 + 10^{\text{p}K_{a,i}^{B} - \text{pH}_{\text{high}}}}{1 + 10^{\text{p}K_{a,i}^{U} - \text{pH}_{\text{high}}}}\right) \right]$$
 
-Under the independent-site approximation, $S = \log_{10}\!\bigl[K_d(\text{pH}_{\text{high}}) / K_d(\text{pH}_{\text{low}})\bigr]$:
+Under the independent-site approximation, $S = \log_{10}\bigl[K_d(\text{pH}_{\text{high}}) / K_d(\text{pH}_{\text{low}})\bigr]$:
 - **Acid-on** designs (tighter binding at $\text{pH}_{\text{low}}$): higher $S$ is better ($S = +1 \Rightarrow$ 10-fold tighter $K_d$ at $\text{pH}_{\text{low}}$).
 - **Acid-off** designs (tighter binding at $\text{pH}_{\text{high}}$, release at $\text{pH}_{\text{low}}$): rank by $-S$ (`--objective acid_off`).
 
