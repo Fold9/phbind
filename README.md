@@ -2,6 +2,8 @@
 
 Minimal, self-contained companion repository for the blog post **Acid-On, Acid-Off: Designing pH-Dependent Protein Binders from First Principles** (`blogpost/main.pdf`).
 
+![Free-energy landscape](blogpost/figures/free_energy_landscape_v2.gif)
+
 This repository contains:
 - **`src/phbind/`** — Core Python library and CLI for computing the PROPKA partner-deletion pH-selectivity score $S$.
 - **`benchmark/`** — All 83 paired-$K_d$ experimental measurements across 8 historical antibody panels, their 77 Best-PAE ESMFold2-Fast predicted complex structures (`.pdb.gz`), and a single script to reproduce Table 1 of the blog post.
