@@ -1,0 +1,334 @@
+\begin{tikzpicture}[>=Latex, font=\rmfamily]
+\tikzset{
+    chem bond/.style={
+        line width=0.90pt,
+        draw=slateText,
+        line cap=round,
+        line join=round
+    },
+    chem bond prot/.style={
+        line width=0.95pt,
+        draw=binderDraw!90!black,
+        line cap=round,
+        line join=round
+    },
+    chem bond mini/.style={
+        line width=0.58pt,
+        draw=slateText,
+        line cap=round,
+        line join=round
+    },
+    chem bond mini prot/.style={
+        line width=0.62pt,
+        draw=binderDraw!90!black,
+        line cap=round,
+        line join=round
+    },
+    backbone wave/.style={
+        decorate,
+        decoration={snake, amplitude=0.85pt, segment length=3.2pt},
+        line width=0.80pt,
+        draw=slateMuted
+    },
+    backbone wave mini/.style={
+        decorate,
+        decoration={snake, amplitude=0.40pt, segment length=1.7pt},
+        line width=0.48pt,
+        draw=slateMuted
+    },
+    hplus badge/.pic={
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.70pt]
+            (0,0) circle (2.05mm);
+        \fill[white, opacity=0.42] (-0.60mm, 0.70mm) circle (0.60mm);
+        \node[font=\rmfamily\bfseries\fontsize{6.2}{6.2}\selectfont, text=protonText]
+            at (0, 0) {H$^+$};
+    },
+    % ==================== LARGE NEUTRAL HISTIDINE SIDE CHAIN ====================
+    his large neutral/.pic={
+        \coordinate (Cg)  at (180:0.44);
+        \coordinate (Cd2) at (-108:0.44);
+        \coordinate (Ce1) at (36:0.44);
+        \coordinate (Cb)  at (-0.84, -0.21);
+        \coordinate (Ca)  at (-1.20,  0.00);
+
+        \draw[backbone wave] (-1.28, -0.26) -- (-1.12, 0.26);
+        \node[font=\rmfamily\itshape\fontsize{6.0}{6.5}\selectfont, text=slateMuted,
+              anchor=east] at (-1.28, 0.02) {Backbone};
+        \draw[chem bond] (Ca) -- (Cb) -- (Cg);
+        \node[font=\rmfamily\fontsize{6.0}{6.5}\selectfont, text=slateMuted,
+              anchor=north] at (-0.84, -0.25) {$\text{CH}_2$};
+
+        \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=slateText]
+            (Nd1) at (108:0.44) {N};
+        \fill[slateMuted] ($(108:0.44)+(122:0.19)$) circle (0.70pt);
+        \fill[slateMuted] ($(108:0.44)+(94:0.19)$)  circle (0.70pt);
+
+        \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=slateText]
+            (Ne2) at (-36:0.44) {N};
+        \node[inner sep=0pt, font=\rmfamily\bfseries\scriptsize, text=slateText,
+              anchor=west] at (Ne2.east) {H};
+
+        \draw[chem bond] (Cg) -- (Nd1) (Nd1) -- (Ce1) (Ce1) -- (Ne2)
+                         (Ne2) -- (Cd2) (Cd2) -- (Cg);
+        \draw[chem bond, shorten <=1.7pt, shorten >=1.7pt]
+            ($(Cg)!0.20!(0,0)$) -- ($(Cd2)!0.20!(0,0)$);
+        \draw[chem bond, shorten <=1.7pt, shorten >=4.0pt]
+            ($(Ce1)!0.20!(0,0)$) -- ($(108:0.44)!0.20!(0,0)$);
+    },
+    % ==================== LARGE PROTONATED HISTIDINE SIDE CHAIN ====================
+    his large prot/.pic={
+        \coordinate (Cg)  at (180:0.44);
+        \coordinate (Cd2) at (-108:0.44);
+        \coordinate (Ce1) at (36:0.44);
+        \coordinate (Cb)  at (-0.84, -0.21);
+        \coordinate (Ca)  at (-1.20,  0.00);
+
+        \draw[backbone wave] (-1.28, -0.26) -- (-1.12, 0.26);
+        \node[font=\rmfamily\itshape\fontsize{6.0}{6.5}\selectfont, text=slateMuted,
+              anchor=east] at (-1.28, 0.02) {Backbone};
+        \draw[chem bond prot] (Ca) -- (Cb) -- (Cg);
+        \node[font=\rmfamily\fontsize{6.0}{6.5}\selectfont, text=slateMuted,
+              anchor=north] at (-0.84, -0.25) {$\text{CH}_2$};
+
+        \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=protonDraw!95!black]
+            (Nd1) at (108:0.44) {N};
+        \node[inner sep=0pt, font=\rmfamily\bfseries\fontsize{5.6}{5.6}\selectfont,
+              text=protonDraw!95!black, anchor=south west]
+            at ($(Nd1.north east)+(-0.8pt,-1.8pt)$) {$+$};
+
+        \coordinate (Hprot) at (108:0.88);
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.65pt]
+            (Hprot) circle (1.70mm);
+        \fill[white, opacity=0.40] ($(Hprot)+(-0.48mm, 0.58mm)$) circle (0.48mm);
+        \node[font=\rmfamily\bfseries\fontsize{6.0}{6.0}\selectfont, text=protonText]
+            at (Hprot) {H};
+        \draw[line width=0.90pt, draw=protonDraw!95!black, shorten >=1.70mm]
+            (Nd1) -- (Hprot);
+
+        \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=binderDraw!95!black]
+            (Ne2) at (-36:0.44) {N};
+        \node[inner sep=0pt, font=\rmfamily\bfseries\scriptsize, text=binderDraw!95!black,
+              anchor=west] at (Ne2.east) {H};
+
+        \draw[chem bond prot] (Cg) -- (Nd1) (Nd1) -- (Ce1) (Ce1) -- (Ne2)
+                              (Ne2) -- (Cd2) (Cd2) -- (Cg);
+        \draw[chem bond prot, shorten <=1.7pt, shorten >=1.7pt]
+            ($(Cg)!0.20!(0,0)$) -- ($(Cd2)!0.20!(0,0)$);
+        \draw[chem bond prot, shorten <=1.7pt, shorten >=4.0pt]
+            ($(Ce1)!0.20!(0,0)$) -- ($(108:0.44)!0.20!(0,0)$);
+    },
+    % ==================== COMPACT MINI NEUTRAL HISTIDINE CARD ====================
+    his mini neutral/.pic={
+        \filldraw[fill=white, draw=slateDraw!40, rounded corners=3.4pt, line width=0.55pt]
+            (-0.65, -0.50) rectangle (0.65, 0.50);
+        \begin{scope}[shift={(0.09, -0.02)}, scale=0.41, transform shape]
+            \coordinate (Cg)  at (180:0.44);
+            \coordinate (Cd2) at (-108:0.44);
+            \coordinate (Ce1) at (36:0.44);
+            \coordinate (Cb)  at (-0.82, -0.20);
+            \coordinate (Ca)  at (-1.14,  0.00);
+
+            \draw[backbone wave] (-1.21, -0.24) -- (-1.07, 0.24);
+            \draw[chem bond, line width=1.15pt] (Ca) -- (Cb) -- (Cg);
+
+            \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=slateText]
+                (Nd1) at (108:0.44) {N};
+            \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=slateText]
+                (Ne2) at (-36:0.44) {N};
+            \node[inner sep=0pt, font=\rmfamily\bfseries\scriptsize, text=slateText,
+                  anchor=west] at (Ne2.east) {H};
+
+            \draw[chem bond, line width=1.15pt]
+                (Cg) -- (Nd1) (Nd1) -- (Ce1) (Ce1) -- (Ne2) (Ne2) -- (Cd2) (Cd2) -- (Cg);
+            \draw[chem bond, line width=1.15pt, shorten <=1.7pt, shorten >=1.7pt]
+                ($(Cg)!0.20!(0,0)$) -- ($(Cd2)!0.20!(0,0)$);
+            \draw[chem bond, line width=1.15pt, shorten <=1.7pt, shorten >=4.0pt]
+                ($(Ce1)!0.20!(0,0)$) -- ($(108:0.44)!0.20!(0,0)$);
+        \end{scope}
+    },
+    % ==================== COMPACT MINI PROTONATED HISTIDINE CARD ====================
+    his mini prot/.pic={
+        \filldraw[fill=lowPhBg!85, draw=protonDraw!70, rounded corners=3.4pt, line width=0.62pt]
+            (-0.65, -0.50) rectangle (0.65, 0.50);
+        \begin{scope}[shift={(0.09, -0.12)}, scale=0.38, transform shape]
+            \coordinate (Cg)  at (180:0.44);
+            \coordinate (Cd2) at (-108:0.44);
+            \coordinate (Ce1) at (36:0.44);
+            \coordinate (Cb)  at (-0.82, -0.20);
+            \coordinate (Ca)  at (-1.14,  0.00);
+
+            \draw[backbone wave] (-1.21, -0.24) -- (-1.07, 0.24);
+            \draw[chem bond prot, line width=1.25pt] (Ca) -- (Cb) -- (Cg);
+
+            \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=protonDraw!95!black]
+                (Nd1) at (108:0.44) {N};
+            \node[inner sep=0pt, font=\rmfamily\bfseries\fontsize{5.6}{5.6}\selectfont,
+                  text=protonDraw!95!black, anchor=south west]
+                at ($(Nd1.north east)+(-0.8pt,-1.8pt)$) {$+$};
+
+            \coordinate (Hprot) at (108:0.88);
+            \filldraw[fill=protonFill, draw=protonDraw, line width=0.80pt]
+                (Hprot) circle (1.75mm);
+            \node[font=\rmfamily\bfseries\fontsize{6.0}{6.0}\selectfont, text=protonText]
+                at (Hprot) {H};
+            \draw[line width=1.20pt, draw=protonDraw!95!black, shorten >=1.75mm]
+                (Nd1) -- (Hprot);
+
+            \node[inner sep=1.1pt, font=\rmfamily\bfseries\scriptsize, text=binderDraw!95!black]
+                (Ne2) at (-36:0.44) {N};
+            \node[inner sep=0pt, font=\rmfamily\bfseries\scriptsize, text=binderDraw!95!black,
+                  anchor=west] at (Ne2.east) {H};
+
+            \draw[chem bond prot, line width=1.25pt]
+                (Cg) -- (Nd1) (Nd1) -- (Ce1) (Ce1) -- (Ne2) (Ne2) -- (Cd2) (Cd2) -- (Cg);
+            \draw[chem bond prot, line width=1.25pt, shorten <=1.7pt, shorten >=1.7pt]
+                ($(Cg)!0.20!(0,0)$) -- ($(Cd2)!0.20!(0,0)$);
+            \draw[chem bond prot, line width=1.25pt, shorten <=1.7pt, shorten >=4.0pt]
+                ($(Ce1)!0.20!(0,0)$) -- ($(108:0.44)!0.20!(0,0)$);
+        \end{scope}
+    }
+}
+
+% ==================== TOP PANEL: MOLECULAR SIDE-CHAIN EQUILIBRIUM ====================
+\begin{scope}[shift={(0, 5.32)}]
+    \filldraw[fill=slateBg!70, draw=slateDraw!60, rounded corners=7pt, line width=0.85pt]
+        (-8.15, -1.12) rectangle (8.40, 1.64);
+
+    \node[font=\rmfamily\bfseries\small, text=slateText] at (0.12, 1.34)
+        {Histidine Side-Chain Protonation Equilibrium ($\text{p}K_a = 6.5$)};
+
+    % Left: Deprotonated histidine side chain + free H+
+    \pic at (-3.55, -0.06) {his large neutral};
+    \node[font=\rmfamily\bfseries\small, text=slateMuted] at (-2.00, -0.04) {$+$};
+    \pic at (-1.45, -0.04) {hplus badge};
+    \node[font=\rmfamily\scriptsize, text=slateMuted] at (-3.65, -0.84)
+        {Deprotonated histidine (neutral, $0$)};
+
+    % Reversible chemical harpoons
+    \draw[-{Latex[length=4.5pt, width=3.2pt]}, line width=0.90pt, draw=slateText]
+        (-0.75, 0.05) -- (0.85, 0.05);
+    \draw[-{Latex[length=4.5pt, width=3.2pt]}, line width=0.90pt, draw=slateText]
+        (0.85, -0.09) -- (-0.75, -0.09);
+    \node[font=\rmfamily\bfseries\scriptsize, text=protonDraw!90!black]
+        at (0.05, 0.34) {$\text{p}K_a = 6.5$};
+    \node[font=\rmfamily\fontsize{6.2}{6.8}\selectfont, text=slateMuted]
+        at (0.05, -0.37) {50\% / 50\% at pH 6.5};
+
+    % Right: Protonated histidine side chain
+    \pic at (3.65, -0.10) {his large prot};
+    \node[font=\rmfamily\scriptsize, text=protonDraw!90!black] at (3.45, -0.84)
+        {Protonated histidine (positively charged, $+1$)};
+\end{scope}
+
+% ==================== BOTTOM-LEFT: TITRATION CURVE ====================
+\begin{axis}[
+    name=titration,
+    scale only axis,
+    at={(-7.05cm, -3.05cm)},
+    width=5.15cm,
+    height=5.75cm,
+    xmin=4.5, xmax=8.5,
+    ymin=0, ymax=105,
+    axis lines=left,
+    axis line style={line width=0.9pt, draw=slateText},
+    tick style={line width=0.7pt, draw=slateText},
+    xtick={4.5, 5.5, 6.5, 7.4, 8.5},
+    xticklabels={4.5, 5.5, \textbf{6.5}, \textbf{7.4}, 8.5},
+    ytick={0, 25, 50, 75, 100},
+    yticklabels={0\%, 25\%, \textbf{50\%}, 75\%, 100\%},
+    xlabel={Solution pH},
+    ylabel={Protonated histidine (\%)},
+    xlabel style={font=\rmfamily\small\bfseries, text=slateText, yshift=-2pt},
+    ylabel style={font=\rmfamily\small\bfseries, text=slateText, yshift=2pt},
+    tick label style={font=\rmfamily\scriptsize, text=slateText},
+    grid=major,
+    grid style={dashed, draw=slateDraw!25, line width=0.5pt},
+    clip=false
+]
+    % Shaded physiological-to-acidic window (6.5 to 7.4)
+    \fill[binderFill, opacity=0.45] (axis cs:6.5, 0) rectangle (axis cs:7.4, 100);
+    \node[font=\rmfamily\fontsize{6.0}{6.8}\selectfont, text=binderDraw!90!black, align=center]
+        at (axis cs:6.95, 90) {Target\\[-1pt]window};
+
+    % Henderson-Hasselbalch curve for pKa = 6.5
+    \addplot[
+        domain=4.5:8.5,
+        samples=120,
+        line width=2.0pt,
+        color=binderDraw
+    ] {100 / (1 + 10^(x - 6.5))};
+
+    % Dashed lines for pH 6.5 -> 50%
+    \draw[dashed, line width=0.95pt, draw=protonDraw]
+        (axis cs:4.5, 50) -- (axis cs:6.5, 50) -- (axis cs:6.5, 0);
+
+    % Dashed lines for pH 7.4 -> 11.2%
+    \draw[dashed, line width=0.85pt, draw=targetDraw]
+        (axis cs:4.5, 11.18) -- (axis cs:7.4, 11.18) -- (axis cs:7.4, 0);
+
+    % Point at pH 6.5, 50%
+    \filldraw[fill=protonFill, draw=protonDraw, line width=1pt]
+        (axis cs:6.5, 50) circle (2.5pt);
+    \node[fill=white, draw=protonDraw, rounded corners=3pt,
+          inner xsep=3.5pt, inner ysep=1.8pt,
+          font=\rmfamily\bfseries\fontsize{6.5}{7}\selectfont, text=protonDraw!90!black,
+          anchor=south west]
+        at (axis cs:4.65, 56) {$\text{p}K_a = 6.5$: 50\%};
+    \draw[->, line width=0.75pt, draw=protonDraw]
+        (axis cs:5.85, 56) -- (axis cs:6.42, 51.3);
+
+    % Point at pH 7.4, 11%
+    \filldraw[fill=targetFill, draw=targetDraw, line width=1pt]
+        (axis cs:7.4, 11.18) circle (2.4pt);
+    \node[fill=white, draw=targetDraw, rounded corners=3pt,
+          inner xsep=3.5pt, inner ysep=1.8pt,
+          font=\rmfamily\bfseries\fontsize{6.5}{7}\selectfont, text=targetDraw!90!black,
+          anchor=south]
+        at (axis cs:7.72, 24) {pH 7.4: $\sim$11\%};
+    \draw[->, line width=0.75pt, draw=targetDraw]
+        (axis cs:7.62, 24) -- (axis cs:7.44, 12.8);
+\end{axis}
+
+% ==================== BOTTOM-RIGHT: POPULATION SNAPSHOTS ====================
+\begin{scope}[shift={(3.75, 0.00)}]
+    % Title above population boxes
+    \node[font=\rmfamily\bfseries\small, text=slateText] at (0, 3.68)
+        {Histidine Side-Chain Population};
+
+    % --- TOP BOX: pH 6.5 ---
+    \filldraw[fill=lowPhBg!50, draw=protonDraw!80, rounded corners=6pt, line width=0.95pt]
+        (-4.65, 0.18) rectangle (4.65, 3.36);
+    \node[font=\rmfamily\bfseries\scriptsize, text=protonDraw!90!black]
+        at (0, 3.02) {pH 6.5:\enspace 50\% protonated};
+
+    % Row 1: 5 protonated histidine side chains
+    \foreach \x in {-3.44, -1.72, 0.00, 1.72, 3.44} {
+        \pic at (\x, 2.14) {his mini prot};
+    }
+    % Row 2: 5 neutral histidine side chains
+    \foreach \x in {-3.44, -1.72, 0.00, 1.72, 3.44} {
+        \pic at (\x, 0.92) {his mini neutral};
+    }
+
+    % --- BOTTOM BOX: pH 7.4 ---
+    \filldraw[fill=highPhBg!75, draw=targetDraw!75, rounded corners=6pt, line width=0.95pt]
+        (-4.65, -3.36) rectangle (4.65, -0.18);
+    \node[font=\rmfamily\bfseries\scriptsize, text=targetDraw!90!black]
+        at (0, -0.52) {pH 7.4:\enspace $\sim$11\% protonated};
+
+    % Row 1: 1 protonated + 4 neutral
+    \pic at (-3.44, -1.40) {his mini prot};
+    \foreach \x in {-1.72, 0.00, 1.72, 3.44} {
+        \pic at (\x, -1.40) {his mini neutral};
+    }
+    % Row 2: 5 neutral
+    \foreach \x in {-3.44, -1.72, 0.00, 1.72, 3.44} {
+        \pic at (\x, -2.62) {his mini neutral};
+    }
+
+    % Footer note under population boxes
+    \node[font=\rmfamily\scriptsize, text=slateMuted, align=center] at (0, -3.72)
+        {pH $7.4 \to 6.5$ produces a $\mathbf{4.5\times}$ increase in protonated histidine};
+\end{scope}
+
+\end{tikzpicture}

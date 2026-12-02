@@ -1,0 +1,156 @@
+\begin{tikzpicture}[>=Latex, font=\rmfamily]
+\definecolor{pkaDraw}{HTML}{6D4C94}
+
+% ==================== HIGHLIGHT CARD BEHIND HISTIDINE (7TH PANEL) ====================
+% Histidine axis spans x = 13.38 to 15.26 cm (center = 14.32 cm)
+\filldraw[
+    fill=lowPhBg!45,
+    draw=protonDraw!65,
+    rounded corners=5pt,
+    line width=0.80pt
+] (13.16, -0.76) rectangle (15.48, 3.38);
+
+\node[
+    fill=protonFill!26,
+    draw=protonDraw!65,
+    rounded corners=2.5pt,
+    inner xsep=4.0pt,
+    inner ysep=1.3pt,
+    font=\rmfamily\bfseries\fontsize{5.5}{6.2}\selectfont,
+    text=protonDraw!95!black
+] at (14.32, 3.38) {$4.5\times$ switch};
+
+% ==================== HELPER MACRO FOR EACH AMINO-ACID PANEL ====================
+% #1: panel index (0..6)
+% #2: x-shift in cm
+% #3: Residue name
+% #4: pKa text
+% #5: pKa numeric
+% #6: f(6.5) numeric
+% #7: f(7.4) numeric
+% #8: yticklabels list (e.g. {0, 0.5, 1} or {,,})
+\newcommand{\titrationpanel}[8]{%
+    \begin{axis}[
+        scale only axis,
+        at={(#2cm, 0cm)},
+        width=1.88cm,
+        height=2.35cm,
+        xmin=0, xmax=14,
+        ymin=0, ymax=1.03,
+        axis lines*=left,
+        axis line style={line width=0.75pt, draw=slateText},
+        tick style={line width=0.60pt, draw=slateDraw},
+        xtick={0, 4, 8, 12},
+        minor xtick={2, 6, 10, 14},
+        minor tick length=1.6pt,
+        major tick length=2.5pt,
+        ytick={0, 0.5, 1},
+        yticklabels={#8},
+        xlabel={pH},
+        xlabel style={font=\rmfamily\bfseries\fontsize{6.8}{7.5}\selectfont, text=slateText, yshift=2pt},
+        tick label style={font=\rmfamily\fontsize{6.0}{6.8}\selectfont, text=slateText},
+        ymajorgrids=true,
+        grid style={dashed, draw=slateDraw!28, line width=0.45pt},
+        clip=false
+    ]
+        % Shaded target operating window (pH 6.5 to 7.4)
+        \fill[binderFill, opacity=0.52] (axis cs:6.5, 0) rectangle (axis cs:7.4, 1);
+
+        % Henderson-Hasselbalch titration curve
+        \addplot[
+            domain=0:14,
+            samples=120,
+            line width=1.55pt,
+            color=binderDraw,
+            line cap=round
+        ] {1 / (1 + 10^(x - #5))};
+
+        % pKa guide (y = 0.5 -> curve -> x = pKa)
+        \draw[densely dotted, line width=0.80pt, draw=pkaDraw]
+            (axis cs:0, 0.5) -- (axis cs:#5, 0.5) -- (axis cs:#5, 0);
+
+        % pH 6.5 guide (y = f(6.5) -> curve -> x = 6.5)
+        \draw[dashed, line width=0.80pt, draw=protonDraw]
+            (axis cs:0, #6) -- (axis cs:6.5, #6) -- (axis cs:6.5, 0);
+
+        % pH 7.4 guide (y = f(7.4) -> curve -> x = 7.4)
+        \draw[densely dotted, line width=0.80pt, draw=targetDraw]
+            (axis cs:0, #7) -- (axis cs:7.4, #7) -- (axis cs:7.4, 0);
+
+        % Markers on the curve
+        \ifnum#1=6
+            % Histidine: pKa (6.5) and pH 6.5 coincide at (6.5, 0.5)
+            \filldraw[fill=white, draw=pkaDraw, line width=0.85pt]
+                (axis cs:6.5, 0.5) circle (2.6pt);
+            \filldraw[fill=protonFill, draw=protonDraw, line width=0.75pt]
+                (axis cs:6.5, 0.5) circle (1.55pt);
+        \else
+            \filldraw[fill=white, draw=pkaDraw, line width=0.80pt]
+                (axis cs:#5, 0.5) circle (1.75pt);
+            \filldraw[fill=protonFill, draw=protonDraw, line width=0.75pt]
+                (axis cs:6.5, #6) circle (1.75pt);
+        \fi
+
+        % Square marker at pH 7.4
+        \filldraw[fill=targetFill, draw=targetDraw, line width=0.75pt]
+            ([xshift=-1.65pt, yshift=-1.65pt]axis cs:7.4, #7)
+            rectangle ([xshift=1.65pt, yshift=1.65pt]axis cs:7.4, #7);
+
+        % Panel title & pKa subtitle
+        \node[font=\rmfamily\bfseries\scriptsize, text=slateText, anchor=base]
+            at (axis cs:7.0, 1.22) {#3};
+        \ifnum#1=6
+            \node[font=\rmfamily\bfseries\fontsize{5.8}{6.5}\selectfont,
+                  text=protonDraw!90!black, anchor=base]
+                at (axis cs:7.0, 1.085) {$\text{p}K_a = #4$};
+        \else
+            \node[font=\rmfamily\fontsize{5.8}{6.5}\selectfont,
+                  text=slateMuted, anchor=base]
+                at (axis cs:7.0, 1.085) {$\text{p}K_a = #4$};
+        \fi
+    \end{axis}%
+}
+
+% Shared Y-axis label on leftmost panel
+\node[font=\rmfamily\bfseries\scriptsize, text=slateText, rotate=90]
+    at (-0.78, 1.18) {Proportion protonated};
+
+% ==================== SEVEN IONIZABLE SIDE CHAINS ====================
+\titrationpanel{0}{0.00}{Aspartate}{3.9}{3.9}{0.00251}{0.00032}{0, 0.5, 1}
+\titrationpanel{1}{2.22}{Glutamate}{4.3}{4.3}{0.00627}{0.00079}{,,}
+\titrationpanel{2}{4.44}{Cysteine}{8.6}{8.6}{0.99212}{0.94065}{,,}
+\titrationpanel{3}{6.66}{Tyrosine}{9.8}{9.8}{0.99950}{0.99603}{,,}
+\titrationpanel{4}{8.88}{Lysine}{10.4}{10.4}{0.99987}{0.99900}{,,}
+\titrationpanel{5}{11.10}{Arginine}{13.8}{13.8}{1.00000}{1.00000}{,,}
+\titrationpanel{6}{13.38}{Histidine}{6.5}{6.5}{0.50000}{0.11182}{,,}
+
+% ==================== UNIFORMLY SPACED LEGEND ====================
+\node[font=\rmfamily\fontsize{6.4}{7.2}\selectfont, text=slateText, anchor=center]
+    at (7.30, -1.20) {%
+    \tikz[baseline=-0.55ex]{
+        \draw[line width=1.65pt, draw=binderDraw, line cap=round] (0,0) -- (0.55,0);
+    }\hspace{0.45em}Protonated fraction%
+    \hspace{1.55em}%
+    \tikz[baseline=-0.55ex]{
+        \filldraw[fill=binderFill, fill opacity=0.75, draw=binderDraw!50,
+                  rounded corners=1pt, line width=0.5pt] (0,-0.09) rectangle (0.42,0.09);
+    }\hspace{0.45em}Target window (pH 6.5--7.4)%
+    \hspace{1.55em}%
+    \tikz[baseline=-0.55ex]{
+        \draw[densely dotted, line width=0.90pt, draw=pkaDraw] (0,0) -- (0.58,0);
+        \filldraw[fill=white, draw=pkaDraw, line width=0.80pt] (0.29,0) circle (1.8pt);
+    }\hspace{0.45em}$\text{p}K_a$ ($0.5$ protonated)%
+    \hspace{1.55em}%
+    \tikz[baseline=-0.55ex]{
+        \draw[dashed, line width=0.90pt, draw=protonDraw] (0,0) -- (0.58,0);
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.75pt] (0.29,0) circle (1.8pt);
+    }\hspace{0.45em}pH 6.5%
+    \hspace{1.55em}%
+    \tikz[baseline=-0.55ex]{
+        \draw[densely dotted, line width=0.90pt, draw=targetDraw] (0,0) -- (0.58,0);
+        \filldraw[fill=targetFill, draw=targetDraw, line width=0.75pt]
+            ([xshift=-1.7pt,yshift=-1.7pt]0.29,0) rectangle ([xshift=1.7pt,yshift=1.7pt]0.29,0);
+    }\hspace{0.45em}pH 7.4%
+};
+
+\end{tikzpicture}

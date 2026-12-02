@@ -1,0 +1,134 @@
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily,
+    his0/.pic={
+        \filldraw[fill=white, draw=slateDraw!90, line width=0.8pt]
+            (0,0) circle (2.00mm);
+        \node[font=\rmfamily\bfseries\fontsize{5.8}{5.8}\selectfont, text=slateMuted]
+            at (0, 0) {0};
+    },
+    hplus/.pic={
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.75pt]
+            (0,0) circle (2.10mm);
+        \fill[white, opacity=0.45] (-0.62mm, 0.72mm) circle (0.60mm);
+        \node[font=\rmfamily\bfseries\fontsize{6.0}{6.0}\selectfont, text=protonText]
+            at (0, -0.1mm) {H$^+$};
+    },
+    binder blob/.pic={
+        \filldraw[fill=binderFill, draw=binderDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.56,  0.36)
+                (-0.20,  0.66)
+                ( 0.28,  0.54)
+                ( 0.32,  0.24)
+                ( 0.56,  0.00)
+                ( 0.32, -0.24)
+                ( 0.28, -0.54)
+                (-0.20, -0.66)
+                (-0.56, -0.36)
+                (-0.64,  0.00)
+            };
+        \node[font=\rmfamily\bfseries\small, text=binderDraw!90!black]
+            at (-0.16, 0) {B};
+    },
+    target blob/.pic={
+        \filldraw[fill=targetFill, draw=targetDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.62,  0.56)
+                (-0.54,  0.28)
+                (-0.18,  0.00)
+                (-0.54, -0.28)
+                (-0.62, -0.56)
+                ( 0.05, -0.68)
+                ( 0.58, -0.42)
+                ( 0.66,  0.00)
+                ( 0.58,  0.42)
+                ( 0.05,  0.68)
+            };
+        \node[font=\rmfamily\bfseries\small, text=targetDraw!90!black]
+            at (0.24, 0) {T};
+    }
+]
+\useasboundingbox (-7.65, -2.30) rectangle (7.65, 2.56);
+
+% ==================== STRATEGY HEADER ====================
+\node[font=\rmfamily\bfseries\small, text=slateText] at (0, 2.26)
+    {Acid-Off Strategy 1:\enspace Paired Histidine Repulsion Across Interface};
+
+% ==================== LEFT PANEL: BOUND ====================
+\begin{scope}[shift={(-4.32, -0.12)}]
+    \filldraw[fill=highPhBg, draw=highPhBorder, rounded corners=8pt, line width=1.0pt]
+        (-3.20, -2.02) rectangle (3.20, 1.96);
+
+    \node[font=\rmfamily\bfseries\small, text=binderDraw!90!black] at (0, 1.58)
+        {Bound};
+
+    % Docked Binder B and Target T
+    \pic at (-0.76, -0.14) {binder blob};
+    \pic at ( 0.78, -0.14) {target blob};
+
+    % Compatible neutral His0 pair across interface
+    \filldraw[fill=white, draw=slateDraw!60, dashed, line width=0.75pt, rounded corners=6pt]
+        (-0.48, -0.40) rectangle (0.74, 0.12);
+    \pic at (-0.22, -0.14) {his0};
+    \pic at ( 0.48, -0.14) {his0};
+
+    \node[font=\rmfamily\bfseries\scriptsize, text=slateText] at (0.13, 0.96)
+        {Compatible $\text{His}^0$--$\text{His}^0$ pair (no clash)};
+    \draw[->, line width=0.70pt, draw=slateDraw] (0.13, 0.76) -- (0.13, 0.17);
+
+    % Bottom status pill
+    \node[fill=binderFill, draw=binderDraw, rounded corners=4pt, line width=0.85pt,
+          inner xsep=8pt, inner ysep=2.8pt,
+          font=\rmfamily\bfseries\scriptsize, text=binderDraw!90!black] at (0, -1.60)
+        {Complementary interface intact};
+\end{scope}
+
+% ==================== CENTER TRANSITION ====================
+\draw[->, line width=1.6pt, draw=protonDraw] (-0.84, -0.08) -- (0.84, -0.08);
+\node[font=\rmfamily\bfseries\scriptsize, text=slateText] at (0, 0.36)
+    {Lower pH};
+\pic at (-0.34, -0.54) {hplus};
+\node[font=\rmfamily\bfseries\scriptsize, text=protonDraw!90!black, anchor=west]
+    at (-0.08, -0.54) {$+2\text{H}^+$};
+
+% ==================== RIGHT PANEL: RELEASED ====================
+\begin{scope}[shift={(4.32, -0.12)}]
+    \filldraw[fill=lowPhBg, draw=lowPhBorder, rounded corners=8pt, line width=1.0pt]
+        (-3.20, -2.02) rectangle (3.20, 1.96);
+
+    \node[font=\rmfamily\bfseries\small, text=repelRed!90!black] at (0, 1.58)
+        {Released};
+
+    % Repelled Binder B and Target T
+    \pic at (-1.46, -0.14) {binder blob};
+    \pic at (-0.86, -0.14) {hplus};
+
+    \pic at ( 1.46, -0.14) {target blob};
+    \pic at ( 1.16, -0.14) {hplus};
+
+    % Strong +/+ electrostatic repulsion across cleft
+    \draw[<->, line width=1.45pt, draw=repelRed] (-0.56, -0.14) -- (0.86, -0.14);
+    % Clash burst rays at midpoint (0.15, -0.14)
+    \foreach \ang in {55, 90, 125, -55, -90, -125} {
+        \draw[line width=0.95pt, draw=repelRed, line cap=round]
+            ($(0.15, -0.14)+(\ang:0.12)$) -- ($(0.15, -0.14)+(\ang:0.27)$);
+    }
+
+    % Outward recoil motion arrows
+    \draw[->, line width=1.15pt, draw=repelRed!85] (-2.22, -0.14) -- (-2.74, -0.14);
+    \draw[->, line width=1.15pt, draw=repelRed!85] ( 2.24, -0.14) -- ( 2.76, -0.14);
+
+    % Callout above clash
+    \node[font=\rmfamily\bfseries\scriptsize, text=repelRed!90!black] at (0.02, 0.96)
+        {$+ / +$ electrostatic clash across interface};
+    \draw[->, line width=0.70pt, draw=repelRed] (0.15, 0.76) -- (0.15, 0.22);
+
+    % Bottom status pill
+    \node[fill=repelBg, draw=repelRed!80, rounded corners=4pt, line width=0.85pt,
+          inner xsep=6pt, inner ysep=2.8pt,
+          font=\rmfamily\bfseries\fontsize{6.5}{7.5}\selectfont, text=repelRed!90!black] at (0, -1.60)
+        {Paired $\text{His}^+$ repulsion drives dissociation};
+\end{scope}
+
+\end{tikzpicture}

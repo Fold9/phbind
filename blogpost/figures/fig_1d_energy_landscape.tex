@@ -1,0 +1,250 @@
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily
+]
+\definecolor{ballFill}{HTML}{EF4444}
+\definecolor{ballDraw}{HTML}{B91C1C}
+\definecolor{ballTrail}{HTML}{DC2626}
+
+% Pass 1 macro: tiny thermal motion streaks scaled for 0.60mm balls
+\newcommand{\thermaltrail}[3]{%
+    \begin{scope}[shift={(#1,#2)}, rotate=#3]
+        \draw[line width=0.32pt, draw=ballTrail, draw opacity=0.36, line cap=round]
+            (-0.072,  0.024) -- (-0.125,  0.024);
+        \draw[line width=0.34pt, draw=ballTrail, draw opacity=0.52, line cap=round]
+            (-0.078,  0.000) -- (-0.145,  0.000);
+        \draw[line width=0.32pt, draw=ballTrail, draw opacity=0.36, line cap=round]
+            (-0.072, -0.024) -- (-0.120, -0.024);
+    \end{scope}%
+}
+
+% Pass 2 macro: 3x smaller (0.60mm) semi-transparent red ball
+\newcommand{\thermalball}[2]{%
+    \filldraw[
+        fill=ballFill,
+        fill opacity=0.32,
+        draw=ballDraw,
+        draw opacity=0.62,
+        line width=0.32pt
+    ] (#1,#2) circle (0.60mm);%
+}
+
+% ==================== AXES ====================
+\draw[->, line width=1.0pt, draw=slateText]
+    (-3.75, 0.15) -- (-3.75, 3.60)
+    node[above=2pt, font=\rmfamily\bfseries\small, text=slateText] {Free energy $G$};
+
+\draw[->, line width=1.0pt, draw=slateText]
+    (-3.75, 0.15) -- (4.25, 0.15);
+
+% ==================== DASHED WELL-FLOOR GUIDES & DELTA G ====================
+% Left minimum at (-1.80, 1.60); Right minimum at (2.10, 0.76)
+\draw[dashed, line width=0.65pt, draw=slateDraw!60]
+    (-1.80, 1.60) -- (3.92, 1.60);
+\draw[dashed, line width=0.65pt, draw=slateDraw!60]
+    (2.10, 0.76) -- (3.92, 0.76);
+\draw[<->, line width=0.85pt, draw=slateMuted]
+    (3.78, 0.80) -- (3.78, 1.56)
+    node[midway, right=3pt, font=\rmfamily\bfseries\scriptsize, text=slateText] {$\Delta G$};
+
+% ==================== 1D DOUBLE-WELL CURVE (LOW CENTRAL BARRIER) ====================
+% V(x) = 0.78*(x/2.02)^4 - 1.48*(x/2.02)^2 - 0.43*(x/2.02) + 1.90
+\draw[
+    line width=1.65pt,
+    draw=slateText,
+    line cap=round,
+    smooth,
+    samples=140,
+    domain=-3.12:3.45,
+    variable=\x
+] plot (
+    {\x},
+    {0.78 * pow(\x/2.02, 4) - 1.48 * pow(\x/2.02, 2) - 0.43 * (\x/2.02) + 1.90}
+);
+
+% ==================== PASS 1: THERMAL MOTION TRAILS ====================
+% Higher-energy state (16 random balls)
+\thermaltrail{-1.152}{1.834}{-58}
+\thermaltrail{-1.561}{1.889}{-25}
+\thermaltrail{-1.010}{1.915}{-80}
+\thermaltrail{-1.629}{1.721}{-54}
+\thermaltrail{-2.270}{2.061}{104}
+\thermaltrail{-0.890}{1.992}{-64}
+\thermaltrail{-2.090}{2.245}{130}
+\thermaltrail{-1.677}{1.731}{-46}
+\thermaltrail{-1.934}{1.726}{-89}
+\thermaltrail{-1.020}{2.073}{-38}
+\thermaltrail{-1.687}{1.851}{162}
+\thermaltrail{-1.427}{1.733}{-154}
+\thermaltrail{-1.618}{1.867}{76}
+\thermaltrail{-1.867}{1.747}{0}
+\thermaltrail{-2.028}{1.724}{-28}
+\thermaltrail{-1.337}{2.063}{91}
+
+% Single ball transitioning over the barrier (higher -> lower energy state)
+\draw[line width=0.45pt, draw=ballTrail, draw opacity=0.58, line cap=round, dashed]
+    (-0.72, 1.92) to[bend left=22] (-0.280, 2.062);
+\draw[->, line width=0.45pt, draw=ballTrail, draw opacity=0.65]
+    (-0.090, 2.022) to[bend left=14] (0.180, 1.912);
+\thermaltrail{-0.180}{2.042}{-14}
+
+% Lower-energy state (63 random balls)
+\thermaltrail{2.232}{0.897}{-23}
+\thermaltrail{1.784}{1.071}{87}
+\thermaltrail{1.229}{1.473}{66}
+\thermaltrail{2.186}{1.094}{100}
+\thermaltrail{1.685}{1.196}{-88}
+\thermaltrail{1.494}{1.255}{105}
+\thermaltrail{2.259}{1.494}{-128}
+\thermaltrail{2.639}{1.357}{-90}
+\thermaltrail{2.059}{1.130}{-44}
+\thermaltrail{2.163}{1.547}{-4}
+\thermaltrail{2.245}{0.929}{-114}
+\thermaltrail{2.020}{1.000}{-96}
+\thermaltrail{1.764}{0.953}{-90}
+\thermaltrail{1.737}{0.940}{-87}
+\thermaltrail{2.262}{0.859}{5}
+\thermaltrail{1.491}{1.181}{-25}
+\thermaltrail{2.436}{1.703}{88}
+\thermaltrail{2.352}{1.170}{-150}
+\thermaltrail{2.323}{1.043}{59}
+\thermaltrail{2.340}{0.943}{40}
+\thermaltrail{1.007}{1.737}{3}
+\thermaltrail{1.124}{1.799}{-100}
+\thermaltrail{1.481}{1.199}{-19}
+\thermaltrail{1.861}{0.935}{163}
+\thermaltrail{2.007}{1.112}{-109}
+\thermaltrail{1.401}{1.525}{43}
+\thermaltrail{1.817}{1.483}{-143}
+\thermaltrail{1.710}{1.395}{160}
+\thermaltrail{2.052}{0.873}{-70}
+\thermaltrail{2.296}{1.341}{-88}
+\thermaltrail{2.433}{1.098}{96}
+\thermaltrail{1.683}{1.150}{-87}
+\thermaltrail{2.356}{1.319}{-56}
+\thermaltrail{2.637}{2.027}{157}
+\thermaltrail{2.054}{1.180}{-107}
+\thermaltrail{2.357}{0.919}{-31}
+\thermaltrail{1.029}{1.517}{-11}
+\thermaltrail{2.604}{1.251}{-35}
+\thermaltrail{2.051}{1.716}{-17}
+\thermaltrail{2.578}{1.163}{-114}
+\thermaltrail{2.194}{0.985}{110}
+\thermaltrail{2.020}{1.505}{66}
+\thermaltrail{1.325}{1.388}{166}
+\thermaltrail{1.949}{0.924}{10}
+\thermaltrail{1.662}{1.077}{-164}
+\thermaltrail{2.476}{1.109}{84}
+\thermaltrail{1.909}{1.003}{9}
+\thermaltrail{2.445}{1.091}{14}
+\thermaltrail{2.945}{1.762}{-89}
+\thermaltrail{2.359}{0.930}{-120}
+\thermaltrail{1.525}{1.154}{165}
+\thermaltrail{1.794}{1.004}{-130}
+\thermaltrail{0.787}{1.652}{-163}
+\thermaltrail{2.337}{1.068}{-141}
+\thermaltrail{2.390}{0.993}{-37}
+\thermaltrail{0.836}{1.884}{117}
+\thermaltrail{1.394}{1.172}{-61}
+\thermaltrail{1.815}{0.898}{-112}
+\thermaltrail{2.269}{0.870}{-71}
+\thermaltrail{2.646}{1.470}{-109}
+\thermaltrail{2.006}{1.146}{-102}
+\thermaltrail{1.607}{1.075}{-103}
+\thermaltrail{2.081}{1.510}{33}
+
+% ==================== PASS 2: SEMI-TRANSPARENT RED BALLS ====================
+% Higher-energy state
+\thermalball{-1.152}{1.834}
+\thermalball{-1.561}{1.889}
+\thermalball{-1.010}{1.915}
+\thermalball{-1.629}{1.721}
+\thermalball{-2.270}{2.061}
+\thermalball{-0.890}{1.992}
+\thermalball{-2.090}{2.245}
+\thermalball{-1.677}{1.731}
+\thermalball{-1.934}{1.726}
+\thermalball{-1.020}{2.073}
+\thermalball{-1.687}{1.851}
+\thermalball{-1.427}{1.733}
+\thermalball{-1.618}{1.867}
+\thermalball{-1.867}{1.747}
+\thermalball{-2.028}{1.724}
+\thermalball{-1.337}{2.063}
+
+% Single transitioning ball at the barrier crest
+\thermalball{-0.180}{2.042}
+
+% Lower-energy state
+\thermalball{2.232}{0.897}
+\thermalball{1.784}{1.071}
+\thermalball{1.229}{1.473}
+\thermalball{2.186}{1.094}
+\thermalball{1.685}{1.196}
+\thermalball{1.494}{1.255}
+\thermalball{2.259}{1.494}
+\thermalball{2.639}{1.357}
+\thermalball{2.059}{1.130}
+\thermalball{2.163}{1.547}
+\thermalball{2.245}{0.929}
+\thermalball{2.020}{1.000}
+\thermalball{1.764}{0.953}
+\thermalball{1.737}{0.940}
+\thermalball{2.262}{0.859}
+\thermalball{1.491}{1.181}
+\thermalball{2.436}{1.703}
+\thermalball{2.352}{1.170}
+\thermalball{2.323}{1.043}
+\thermalball{2.340}{0.943}
+\thermalball{1.007}{1.737}
+\thermalball{1.124}{1.799}
+\thermalball{1.481}{1.199}
+\thermalball{1.861}{0.935}
+\thermalball{2.007}{1.112}
+\thermalball{1.401}{1.525}
+\thermalball{1.817}{1.483}
+\thermalball{1.710}{1.395}
+\thermalball{2.052}{0.873}
+\thermalball{2.296}{1.341}
+\thermalball{2.433}{1.098}
+\thermalball{1.683}{1.150}
+\thermalball{2.356}{1.319}
+\thermalball{2.637}{2.027}
+\thermalball{2.054}{1.180}
+\thermalball{2.357}{0.919}
+\thermalball{1.029}{1.517}
+\thermalball{2.604}{1.251}
+\thermalball{2.051}{1.716}
+\thermalball{2.578}{1.163}
+\thermalball{2.194}{0.985}
+\thermalball{2.020}{1.505}
+\thermalball{1.325}{1.388}
+\thermalball{1.949}{0.924}
+\thermalball{1.662}{1.077}
+\thermalball{2.476}{1.109}
+\thermalball{1.909}{1.003}
+\thermalball{2.445}{1.091}
+\thermalball{2.945}{1.762}
+\thermalball{2.359}{0.930}
+\thermalball{1.525}{1.154}
+\thermalball{1.794}{1.004}
+\thermalball{0.787}{1.652}
+\thermalball{2.337}{1.068}
+\thermalball{2.390}{0.993}
+\thermalball{0.836}{1.884}
+\thermalball{1.394}{1.172}
+\thermalball{1.815}{0.898}
+\thermalball{2.269}{0.870}
+\thermalball{2.646}{1.470}
+\thermalball{2.006}{1.146}
+\thermalball{1.607}{1.075}
+\thermalball{2.081}{1.510}
+
+% ==================== STATE LABELS BELOW AXIS ====================
+\node[font=\rmfamily\bfseries\small, text=slateText, align=center]
+    at (-1.82, -0.24) {Higher-energy state};
+
+\node[font=\rmfamily\bfseries\small, text=slateText, align=center]
+    at (2.11, -0.24) {Lower-energy state};
+
+\end{tikzpicture}

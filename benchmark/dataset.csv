@@ -1,0 +1,84 @@
+target,panel,case_id,ph_low,ph_high,target_chains,binder_chains,structure_file,selected_seed,mean_partner_pae,experimental_log10_kd_ratio,reference_propka_score
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0001,5.0,7.4,A,"B,C",structures/complex_1c0bdd9f96260906_s7.pdb.gz,7,18.215,-0.6368220975871743,0.23167920397477887
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0002,5.0,7.4,A,"B,C",structures/complex_d79fe78cc7792d89_s19.pdb.gz,19,18.3283,-0.6600519383056491,-0.07715569200775027
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0003,5.0,7.4,A,"B,C",structures/complex_a2fff8a9c901e909_s19.pdb.gz,19,17.1058,-1.0,0.23641913748209628
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0006,5.0,7.4,A,"B,C",structures/complex_ff8080def53bdb24_s19.pdb.gz,19,19.3385,0.5001356181417779,1.4121202907235895
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0008,5.0,7.4,A,"B,C",structures/complex_05046c5778744bb4_s7.pdb.gz,7,18.4604,-0.47457406570578253,-0.49791455950668695
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0009,5.0,7.4,A,"B,C",structures/complex_fc72c2ed67a86299_s19.pdb.gz,19,20.3955,-0.4641562775552948,0.33842848296340067
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0010,5.0,7.4,A,"B,C",structures/complex_9ebe92cf3145ba9d_s19.pdb.gz,19,20.4575,0.7700333601614642,1.4204902814465385
+HER2,bH1--HER2 (Sulea 2020),antibody:Sulea2020_0011,5.0,7.4,A,"B,C",structures/complex_dc3fd3748962a20f_s19.pdb.gz,19,21.0437,0.7634279935629373,1.2983182278694967
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0002,6.0,7.4,"A,B","C,D",structures/complex_5237c0d3aa45ed33_s59.pdb.gz,59,11.0101,1.4272293847740252,0.05939236932772817
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0003,6.0,7.4,"A,B","C,D",structures/complex_8b6dd7418e064d6f_s59.pdb.gz,59,11.7192,1.0107238653917732,0.16073920309792772
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0004,6.0,7.4,"A,B","C,D",structures/complex_8b7bb98008c111d4_s59.pdb.gz,59,11.5524,1.1675634636762164,0.07962778094406356
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0005,6.0,7.4,"A,B","C,D",structures/complex_5dfc4010a1664ab8_s59.pdb.gz,59,10.9039,1.4101744650890493,-0.03357941543520008
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0006,6.0,7.4,"A,B","C,D",structures/complex_4a8c099d6b18fd55_s59.pdb.gz,59,11.3516,1.3218246609203925,0.07576963247453203
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0007,6.0,7.4,"A,B","C,D",structures/complex_523dc35209d91ec0_s59.pdb.gz,59,11.4593,1.6187016626471797,0.10363242812847187
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0008,6.0,7.4,"A,B","C,D",structures/complex_d7ec4a628ec7868e_s59.pdb.gz,59,12.6666,1.6478174818886375,-0.03554785557259788
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0011,6.0,7.4,"A,B","C,D",structures/complex_80546de0b01315ba_s59.pdb.gz,59,12.0696,1.8653014261025438,0.6309831446627951
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0012,6.0,7.4,"A,B","C,D",structures/complex_953d040ca95e148b_s59.pdb.gz,59,11.8708,1.91898628506532,0.4217839413725128
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0013,6.0,7.4,"A,B","C,D",structures/complex_f96d237298f2b100_s59.pdb.gz,59,12.0948,2.311753861055754,0.3181609369300742
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0015,6.0,7.4,"A,B","C,D",structures/complex_d6fbea78e854b84a_s59.pdb.gz,59,12.9516,1.9046837299985009,0.4218624310728372
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0018,6.0,7.4,"A,B","C,D",structures/complex_1487a030094fac56_s59.pdb.gz,59,11.2872,1.5784099703312358,0.45642310192202135
+FcRn,Borrok 2015 T1 (HB20.3),natural:Borrok2015_T1_0019,6.0,7.4,"A,B","C,D",structures/complex_a193c4ebbb6fb9aa_s31.pdb.gz,31,11.9952,0.9289905569648794,-0.2285878434605275
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0023,6.0,7.4,"A,B","C,D",structures/complex_8b6dd7418e064d6f_s59.pdb.gz,59,11.7192,0.9208187539523752,0.16073920309792772
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0024,6.0,7.4,"A,B","C,D",structures/complex_8b7bb98008c111d4_s59.pdb.gz,59,11.5524,1.469255421661786,0.07962778094406356
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0025,6.0,7.4,"A,B","C,D",structures/complex_5dfc4010a1664ab8_s59.pdb.gz,59,10.9039,1.3217145945238322,-0.03357941543520008
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0026,6.0,7.4,"A,B","C,D",structures/complex_953d040ca95e148b_s59.pdb.gz,59,11.8708,1.1401787031650368,0.4217839413725128
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0027,6.0,7.4,"A,B","C,D",structures/complex_80546de0b01315ba_s59.pdb.gz,59,12.0696,1.7038589244279998,0.6309831446627951
+FcRn,Borrok 2015 T2 (motavizumab),natural:Borrok2015_T2_0028,6.0,7.4,"A,B","C,D",structures/complex_f96d237298f2b100_s59.pdb.gz,59,12.0948,1.7679320852019575,0.3181609369300742
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0032,6.0,7.4,"A,B","C,D",structures/complex_aef2481b29e06e53_s7.pdb.gz,7,11.2985,1.449092531119419,0.307552311697459
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0033,6.0,7.4,"A,B","C,D",structures/complex_0b28e1dd9e10eb9a_s59.pdb.gz,59,11.7099,1.713552004209016,0.43110286605170123
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0038,6.0,7.4,"A,B","C,D",structures/complex_f45336a108749a0c_s7.pdb.gz,7,11.6546,0.8305393198433318,0.09498025393966394
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0039,6.0,7.4,"A,B","C,D",structures/complex_dc0f5d8db0ec3446_s7.pdb.gz,7,11.5588,1.1411820091454248,0.1514136949326869
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0041,6.0,7.4,"A,B","C,D",structures/complex_005d3ee6b3a6ee26_s59.pdb.gz,59,11.9847,1.1249387366083,0.22268298013665674
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0042,6.0,7.4,"A,B","C,D",structures/complex_8e39f6080e8890de_s7.pdb.gz,7,11.306,1.012091030232781,0.05633778419350764
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0045,6.0,7.4,"A,B","C,D",structures/complex_7230d05085e25e31_s59.pdb.gz,59,11.209,1.3322876893944233,-0.09087318464918166
+FcRn,Borrok 2015 T3 (motavizumab 434-scan),natural:Borrok2015_T3_0048,6.0,7.4,"A,B","C,D",structures/complex_fd2f5d415a40f928_s7.pdb.gz,7,11.2819,1.0588054866759067,0.0799192001168883
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0065,6.0,7.4,"A,B","C,D",structures/complex_141028337942d0d7_s59.pdb.gz,59,10.8169,2.0031527868546064,0.13325540094153968
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0068,6.0,7.4,"A,B","C,D",structures/complex_18633bc574f71d36_s59.pdb.gz,59,11.5155,1.7873919071185562,0.4134460118556575
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0069,6.0,7.4,"A,B","C,D",structures/complex_4019b3726b9918be_s59.pdb.gz,59,11.1754,1.5257443903905423,0.05995444983681135
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0070,6.0,7.4,"A,B","C,D",structures/complex_7ebd5bc2437b8949_s59.pdb.gz,59,10.8886,1.8962505624616381,0.13655115473426482
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0074,6.0,7.4,"A,B","C,D",structures/complex_d73174a4ae139b93_s59.pdb.gz,59,10.838,1.5215995264411646,0.0018462199381694907
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0075,6.0,7.4,"A,B","C,D",structures/complex_a1f320a8a5f17ac3_s59.pdb.gz,59,10.8219,1.5845196793420233,-0.03848213699783154
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0076,6.0,7.4,"A,B","C,D",structures/complex_f7be8af98552c750_s59.pdb.gz,59,10.9558,1.5409018494136102,0.04436246407134795
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0077,6.0,7.4,"A,B","C,D",structures/complex_f1a2f44709bdb9ae_s59.pdb.gz,59,11.047,1.4871383754771865,-0.07181819255644911
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0078,6.0,7.4,"A,B","C,D",structures/complex_caca7dd55b4c3b8e_s59.pdb.gz,59,10.8726,1.5942346538160057,0.010825317660119927
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0079,6.0,7.4,"A,B","C,D",structures/complex_cd9af7579b194037_s59.pdb.gz,59,11.2118,1.8653014261025438,0.16421735972364707
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0080,6.0,7.4,"A,B","C,D",structures/complex_acfe004446e05b3d_s59.pdb.gz,59,10.7418,1.3318439430782008,-0.09436716781534345
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0081,6.0,7.4,"A,B","C,D",structures/complex_37841342b7d89fb0_s59.pdb.gz,59,11.1297,1.6618126855372612,0.13514069717355015
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0082,6.0,7.4,"A,B","C,D",structures/complex_3271a8ce22955e01_s59.pdb.gz,59,10.6558,1.7704644217173526,0.10910435898784966
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0083,6.0,7.4,"A,B","C,D",structures/complex_fedba04996d8e5a3_s59.pdb.gz,59,10.6549,1.6571075576588679,-0.11331453230550236
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0084,6.0,7.4,"A,B","C,D",structures/complex_8dc814d4c24ba9ae_s59.pdb.gz,59,10.6564,0.5695539653729746,-0.05385365396170485
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0085,6.0,7.4,"A,B","C,D",structures/complex_4bf8e32ae22313b0_s59.pdb.gz,59,10.5999,2.113039513308592,0.05907874895816585
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0086,6.0,7.4,"A,B","C,D",structures/complex_742fd504edd3f65e_s59.pdb.gz,59,10.4756,1.8702974735956361,0.085611944862007
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0087,6.0,7.4,"A,B","C,D",structures/complex_b8d826325f1a28c3_s59.pdb.gz,59,10.9208,1.8093824877477223,-0.07340576987034546
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0088,6.0,7.4,"A,B","C,D",structures/complex_cf0bfa8a3938a5dc_s59.pdb.gz,59,10.7929,1.9364578882595502,-0.030895853371175754
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0089,6.0,7.4,"A,B","C,D",structures/complex_1b36edb7ac954b74_s59.pdb.gz,59,10.8286,1.8731035088431687,0.15398392351889567
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0090,6.0,7.4,"A,B","C,D",structures/complex_9ffab9a645479ec1_s59.pdb.gz,59,10.7387,2.059627709671946,0.03569169044845488
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0092,6.0,7.4,"A,B","C,D",structures/complex_f18fd8a3218c3dff_s7.pdb.gz,7,10.8667,1.9229242319769155,-0.1752597119813127
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0093,6.0,7.4,"A,B","C,D",structures/complex_62e33d33ff85a054_s59.pdb.gz,59,10.5431,1.999150939158882,0.08903642717794236
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0094,6.0,7.4,"A,B","C,D",structures/complex_7456a07f1285e6f9_s59.pdb.gz,59,10.7065,2.1495077763296186,0.036459067222411004
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0095,6.0,7.4,"A,B","C,D",structures/complex_061e3a1babab9b40_s59.pdb.gz,59,11.0375,1.491647507916259,0.03904630249068469
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0096,6.0,7.4,"A,B","C,D",structures/complex_0662747f949b5645_s59.pdb.gz,59,10.9884,1.6232933834465095,0.0443833535707738
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0097,6.0,7.4,"A,B","C,D",structures/complex_0d13de10c912400d_s59.pdb.gz,59,11.0424,1.7761905496181156,0.35803079702183227
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0098,6.0,7.4,"A,B","C,D",structures/complex_4a713180baa39b37_s59.pdb.gz,59,10.9465,1.7142867624201246,0.07629294138822022
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0099,6.0,7.4,"A,B","C,D",structures/complex_6494040439d40675_s59.pdb.gz,59,11.1601,1.345649098988567,0.36502605891716755
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0100,6.0,7.4,"A,B","C,D",structures/complex_cca327f54738cd77_s59.pdb.gz,59,11.0356,1.6946827584447854,0.017080820052377352
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0101,6.0,7.4,"A,B","C,D",structures/complex_ba93b1427d5a9ced_s59.pdb.gz,59,10.9926,1.692166296281074,0.2308656105402998
+FcRn,Lafrance-Vanasse 2025 S2,natural:LafranceVanasse2025_S2_0102,6.0,7.4,"A,B","C,D",structures/complex_dd19f8ce17d7df3f_s59.pdb.gz,59,11.0537,1.6916707655945193,-0.04188819998479612
+FcRn,Grevys 2018,natural:Grevys2018_0053,5.5,7.4,"A,B","C,D",structures/complex_993a25299747dfa5_s59.pdb.gz,59,10.7582,2.2056115507456706,-0.12342974617559031
+FcRn,Grevys 2018,natural:Grevys2018_0054,5.5,7.4,"A,B","C,D",structures/complex_faf7765b42dfb555_s59.pdb.gz,59,10.9416,1.790972682849331,-0.0680352484068434
+FcRn,Grevys 2018,natural:Grevys2018_0055,5.5,7.4,"A,B","C,D",structures/complex_7cf1f6839f87ed99_s59.pdb.gz,59,10.8839,1.9346070384380085,0.05461024063089171
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb1,6.0,7.4,"B,A","H,L",structures/complex_744ab011951a94a8_s59.pdb.gz,59,27.7597,-1.3679767852945943,-0.6371765740996488
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb2,6.0,7.4,"B,A","H,L",structures/complex_0fd4447d90cfcee4_s19.pdb.gz,19,27.7115,-1.537602002101044,-0.7546253760682995
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb3,6.0,7.4,"B,A","H,L",structures/complex_adfe90912a2a69c7_s7.pdb.gz,7,27.1783,-3.8994557023368497,-1.059347865330137
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb4,6.0,7.4,"B,A","H,L",structures/complex_c1be2fd049406b1b_s19.pdb.gz,19,27.0966,-1.8372727025023003,-0.5166901813496744
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb5,6.0,7.4,"B,A","H,L",structures/complex_a31de8e761eaa4a3_s59.pdb.gz,59,30.5692,-3.7602396610749413,-0.8903214745209006
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb6,6.0,7.4,"B,A","H,L",structures/complex_82495593fcbfed95_s59.pdb.gz,59,30.7567,-3.426743566522242,-1.524951703960759
+C5,Sheridan 2018 Table 1 (eculizumab),Sheridan2018_mAb9,6.0,7.4,"B,A","H,L",structures/complex_1e35e6c6b65f18ad_s19.pdb.gz,19,30.7573,-3.6141484909357016,-1.2574274132502645
+CTLA-4,Lee 2022,antibody_Ipi,6.0,7.4,A,"H,L",structures/complex_9c58799ff99efc95_s7.pdb.gz,7,7.8314,0.04139268515822508,0.1424056807833917
+CTLA-4,Lee 2022,antibody_Ipi_100,6.0,7.4,A,"H,L",structures/complex_72257c3630a3d91b_s7.pdb.gz,7,8.2804,1.237978249916892,0.786451685238719
+CTLA-4,Lee 2022,antibody_Ipi_101,6.0,7.4,A,"H,L",structures/complex_76f96d7f5915c500_s43.pdb.gz,43,8.2681,1.483960679249968,0.2741716735647554
+CTLA-4,Lee 2022,antibody_Ipi_105,6.0,7.4,A,"H,L",structures/complex_c0aac778a6f06769_s19.pdb.gz,19,8.2282,1.8872957198087117,0.34254140279722717
+CTLA-4,Lee 2022,antibody_Ipi_64,6.0,7.4,A,"H,L",structures/complex_dc9816e3ca414203_s19.pdb.gz,19,8.0816,1.3820632465731995,0.43650670500381344
+CTLA-4,Lee 2022,antibody_Ipi_71,6.0,7.4,A,"H,L",structures/complex_da59f84a77765503_s43.pdb.gz,43,7.9733,1.6575773191777938,0.479465042409851

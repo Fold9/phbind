@@ -1,0 +1,203 @@
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily,
+    state card/.style={
+        rounded corners=8pt,
+        fill=white,
+        draw=slateDraw!80,
+        line width=1.0pt
+    },
+    hplus/.pic={
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.7pt]
+            (0,0) circle (2.15mm);
+        \fill[white, opacity=0.45] (-0.65mm, 0.75mm) circle (0.65mm);
+        \node[font=\rmfamily\bfseries\fontsize{6.2}{6.2}\selectfont, text=protonText]
+            at (0, -0.1mm) {H$^+$};
+    },
+    % Binder with right-facing convex binding nose
+    binder blob/.pic={
+        \filldraw[fill=binderFill, draw=binderDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.56,  0.36)
+                (-0.20,  0.66)
+                ( 0.28,  0.54)
+                ( 0.32,  0.24)
+                ( 0.56,  0.00)
+                ( 0.32, -0.24)
+                ( 0.28, -0.54)
+                (-0.20, -0.66)
+                (-0.56, -0.36)
+                (-0.64,  0.00)
+            };
+        \node[font=\rmfamily\bfseries\small, text=binderDraw!90!black]
+            at (-0.12, 0) {B};
+    },
+    % Target with left-facing concave binding pocket
+    target blob/.pic={
+        \filldraw[fill=targetFill, draw=targetDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.62,  0.56)
+                (-0.54,  0.28)
+                (-0.18,  0.00)
+                (-0.54, -0.28)
+                (-0.62, -0.56)
+                ( 0.05, -0.68)
+                ( 0.58, -0.42)
+                ( 0.66,  0.00)
+                ( 0.58,  0.42)
+                ( 0.05,  0.68)
+            };
+        \node[font=\rmfamily\bfseries\small, text=targetDraw!90!black]
+            at (0.20, 0) {T};
+    },
+    site ring/.style={
+        circle,
+        draw=slateDraw!80,
+        fill=white,
+        line width=0.75pt,
+        inner sep=0pt,
+        minimum size=3.3mm
+    }
+]
+
+% ==================== AXIS / DIRECTION GUIDES ====================
+\node[font=\rmfamily\bfseries\scriptsize, text=slateMuted] at (0, 4.55)
+    {Horizontal: Binding ($U \longrightarrow B$) \qquad$\cdot$\qquad Vertical: Protonation ($0 \longrightarrow H$)};
+
+% ==================== TOP-LEFT STATE: (U, 0) ====================
+\begin{scope}[shift={(-4.20, 2.30)}]
+    \filldraw[state card, draw=slateDraw, line width=1.15pt]
+        (-2.55, -1.45) rectangle (2.55, 1.78);
+    \node[fill=slateBg, draw=slateDraw!40, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3pt, align=center,
+          font=\rmfamily\bfseries\fontsize{6.8}{8.4}\selectfont, text=slateText]
+        at (0, 1.22) {START\\Unbound, Deprotonated $(U, 0)$};
+
+    % Separated B and T
+    \begin{scope}[shift={(0, -0.16)}, scale=0.86]
+        \pic at (-1.18, 0) {binder blob};
+        \node[site ring] at (-0.62, 0) {};
+        \node[font=\rmfamily\bfseries\small, text=slateMuted] at (-0.02, 0) {$+$};
+        \pic at ( 1.15, 0) {target blob};
+    \end{scope}
+
+    \node[font=\rmfamily\scriptsize, text=slateMuted] at (0, -1.16)
+        {State free energy: $G^{0}_{U}$};
+\end{scope}
+
+% ==================== TOP-RIGHT STATE: (B, 0) ====================
+\begin{scope}[shift={(4.20, 2.30)}]
+    \filldraw[state card]
+        (-2.55, -1.45) rectangle (2.55, 1.78);
+    \node[fill=highPhBg, draw=highPhBorder!60, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3pt, align=center,
+          font=\rmfamily\bfseries\fontsize{6.8}{8.4}\selectfont, text=binderDraw!90!black]
+        at (0, 1.22) {Bound, Deprotonated $(B, 0)$};
+
+    % Interlocked B and T without H+
+    \begin{scope}[shift={(-0.02, -0.16)}, scale=0.86]
+        \pic at (-0.50, 0) {binder blob};
+        \pic at ( 0.56, 0) {target blob};
+        \node[site ring] at (0.14, 0) {};
+    \end{scope}
+
+    \node[font=\rmfamily\scriptsize, text=slateMuted] at (0, -1.16)
+        {State free energy: $G^{0}_{B}$};
+\end{scope}
+
+% ==================== BOTTOM-LEFT STATE: (U, H) ====================
+\begin{scope}[shift={(-4.20, -2.30)}]
+    \filldraw[state card]
+        (-2.55, -1.45) rectangle (2.55, 1.78);
+    \node[fill=lowPhBg, draw=lowPhBorder!60, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3pt, align=center,
+          font=\rmfamily\bfseries\fontsize{6.8}{8.4}\selectfont, text=protonDraw!90!black]
+        at (0, 1.22) {Unbound, Protonated $(U, H)$};
+
+    % Separated B (with H+) and T
+    \begin{scope}[shift={(0, -0.16)}, scale=0.86]
+        \pic at (-1.18, 0) {binder blob};
+        \pic at (-0.58, 0) {hplus};
+        \node[font=\rmfamily\bfseries\small, text=slateMuted] at (0.05, 0) {$+$};
+        \pic at ( 1.15, 0) {target blob};
+    \end{scope}
+
+    \node[font=\rmfamily\scriptsize, text=slateMuted] at (0, -1.16)
+        {State free energy: $G^{H}_{U}$};
+\end{scope}
+
+% ==================== BOTTOM-RIGHT STATE: (B, H) ====================
+\begin{scope}[shift={(4.20, -2.30)}]
+    \filldraw[state card, draw=binderDraw, line width=1.25pt]
+        (-2.55, -1.45) rectangle (2.55, 1.78);
+    \node[fill=binderFill, draw=binderDraw!55, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3pt, align=center,
+          font=\rmfamily\bfseries\fontsize{6.8}{8.4}\selectfont, text=binderDraw!90!black]
+        at (0, 1.22) {END\\Bound, Protonated $(B, H)$};
+
+    % Interlocked B and T with H+ bridged in pocket
+    \begin{scope}[shift={(-0.02, -0.16)}, scale=0.86]
+        \pic at (-0.50, 0) {binder blob};
+        \pic at ( 0.56, 0) {target blob};
+        \pic at ( 0.16, 0) {hplus};
+    \end{scope}
+
+    \node[font=\rmfamily\scriptsize, text=slateMuted] at (0, -1.16)
+        {State free energy: $G^{H}_{B}$};
+\end{scope}
+
+% ==================== PATH 1 ARROWS (BIND THEN PROTONATE - GREEN) ====================
+% Top horizontal arrow: (U,0) -> (B,0)
+\draw[->, line width=1.8pt, draw=binderDraw]
+    (-1.45, 2.30) -- (1.45, 2.30);
+\node[font=\rmfamily\bfseries\small, text=binderDraw!90!black]
+    at (0, 2.78) {$\Delta G^{0}_{\text{binding}}$};
+\node[font=\rmfamily\scriptsize, text=slateMuted]
+    at (0, 1.88) {Bind without $\text{H}^+$};
+
+% Right vertical arrow: (B,0) -> (B,H)
+\draw[->, line width=1.8pt, draw=binderDraw]
+    (4.20, 0.65) -- (4.20, -0.34);
+\node[font=\rmfamily\bfseries\small, text=binderDraw!90!black, anchor=west]
+    at (4.42, 0.38) {$\Delta G^{B}_{\text{protonation}}$};
+\node[font=\rmfamily\scriptsize, text=slateMuted, anchor=west]
+    at (4.42, -0.08) {$+\text{H}^+$ (bound)};
+
+% ==================== PATH 2 ARROWS (PROTONATE THEN BIND - ORANGE) ====================
+% Left vertical arrow: (U,0) -> (U,H)
+\draw[->, line width=1.8pt, draw=protonDraw]
+    (-4.20, 0.65) -- (-4.20, -0.34);
+\node[font=\rmfamily\bfseries\small, text=protonDraw!90!black, anchor=east]
+    at (-4.42, 0.38) {$\Delta G^{U}_{\text{protonation}}$};
+\node[font=\rmfamily\scriptsize, text=slateMuted, anchor=east]
+    at (-4.42, -0.08) {$+\text{H}^+$ (unbound)};
+
+% Bottom horizontal arrow: (U,H) -> (B,H)
+\draw[->, line width=1.8pt, draw=protonDraw]
+    (-1.45, -2.30) -- (1.45, -2.30);
+\node[font=\rmfamily\bfseries\small, text=protonDraw!90!black]
+    at (0, -1.82) {$\Delta G^{H}_{\text{binding}}$};
+\node[font=\rmfamily\scriptsize, text=slateMuted]
+    at (0, -2.72) {Bind with $\text{H}^+$};
+
+% ==================== BOTTOM PATH-INDEPENDENCE BOX ====================
+\begin{scope}[shift={(0, -5.30)}]
+    \filldraw[fill=slateBg!90, draw=slateDraw, rounded corners=7pt, line width=1.05pt]
+        (-5.55, -1.12) rectangle (5.55, 1.12);
+
+    \node[font=\rmfamily\bfseries\small, text=slateText]
+        at (0, 0.72) {Path Independence};
+
+    \node[font=\rmfamily\scriptsize, text=binderDraw!95!black]
+        at (0, 0.22) {$\Delta G_{\text{path 1}} = \Delta G^{0}_{\text{binding}} + \Delta G^{B}_{\text{protonation}}$
+                      \quad{\color{slateMuted}(bind first, then protonate)}};
+
+    \node[font=\rmfamily\scriptsize, text=protonDraw!95!black]
+        at (0, -0.24) {$\Delta G_{\text{path 2}} = \Delta G^{U}_{\text{protonation}} + \Delta G^{H}_{\text{binding}}$
+                       \quad{\color{slateMuted}(protonate first, then bind)}};
+
+    \node[font=\rmfamily\bfseries\scriptsize, text=slateText]
+        at (0, -0.72) {$\Delta G_{\text{path 1}} = \Delta G_{\text{path 2}}$};
+\end{scope}
+
+\end{tikzpicture}

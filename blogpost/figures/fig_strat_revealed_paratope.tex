@@ -1,0 +1,168 @@
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily,
+    his0/.pic={
+        \filldraw[fill=white, draw=slateDraw!90, line width=0.8pt]
+            (0,0) circle (1.85mm);
+        \node[font=\rmfamily\bfseries\fontsize{5.5}{5.5}\selectfont, text=slateMuted]
+            at (0, 0) {0};
+    },
+    hplus/.pic={
+        \filldraw[fill=protonFill, draw=protonDraw, line width=0.75pt]
+            (0,0) circle (2.05mm);
+        \fill[white, opacity=0.45] (-0.60mm, 0.70mm) circle (0.58mm);
+        \node[font=\rmfamily\bfseries\fontsize{5.8}{5.8}\selectfont, text=protonText]
+            at (0, -0.1mm) {H$^+$};
+    },
+    binder blob/.pic={
+        \filldraw[fill=binderFill, draw=binderDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.56,  0.36)
+                (-0.20,  0.66)
+                ( 0.28,  0.54)
+                ( 0.32,  0.24)
+                ( 0.56,  0.00)
+                ( 0.32, -0.24)
+                ( 0.28, -0.54)
+                (-0.20, -0.66)
+                (-0.56, -0.36)
+                (-0.64,  0.00)
+            };
+        % Highlighted binding paratope arc on B's nose
+        \draw[line width=2.4pt, draw=binderDraw!95!black, line cap=round]
+            plot [smooth, tension=0.72] coordinates {
+                (0.30,  0.28)
+                (0.56,  0.00)
+                (0.30, -0.28)
+            };
+        \node[font=\rmfamily\bfseries\small, text=binderDraw!90!black]
+            at (-0.18, 0) {B};
+    },
+    target blob/.pic={
+        \filldraw[fill=targetFill, draw=targetDraw, line width=1.15pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.62,  0.56)
+                (-0.54,  0.28)
+                (-0.18,  0.00)
+                (-0.54, -0.28)
+                (-0.62, -0.56)
+                ( 0.05, -0.68)
+                ( 0.58, -0.42)
+                ( 0.66,  0.00)
+                ( 0.58,  0.42)
+                ( 0.05,  0.68)
+            };
+        \node[font=\rmfamily\bfseries\small, text=targetDraw!90!black]
+            at (0.24, 0) {T};
+    },
+    latch closed/.pic={
+        \filldraw[fill=slateBg!55!binderFill, draw=slateDraw!85!binderDraw, line width=1.05pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.14,  0.40)
+                ( 0.18,  0.34)
+                ( 0.28,  0.00)
+                ( 0.18, -0.34)
+                (-0.14, -0.40)
+                (-0.04,  0.00)
+            };
+    },
+    latch open/.pic={
+        \filldraw[fill=slateBg!55!binderFill, draw=slateDraw!85!binderDraw, line width=1.05pt]
+            plot [smooth cycle, tension=0.72] coordinates {
+                (-0.36,  0.14)
+                ( 0.00,  0.24)
+                ( 0.36,  0.14)
+                ( 0.28, -0.16)
+                ( 0.00, -0.12)
+                (-0.28, -0.16)
+            };
+    }
+]
+\useasboundingbox (-7.65, -2.30) rectangle (7.65, 2.56);
+
+% ==================== STRATEGY HEADER ====================
+\node[font=\rmfamily\bfseries\small, text=slateText] at (0, 2.26)
+    {Acid-On Strategy 2:\enspace Revealed Paratope (pH-Switchable Latch)};
+
+% ==================== LEFT PANEL: UNBOUND (MASKED PARATOPE) ====================
+\begin{scope}[shift={(-4.32, -0.12)}]
+    \filldraw[fill=highPhBg, draw=highPhBorder, rounded corners=8pt, line width=1.0pt]
+        (-3.20, -2.02) rectangle (3.20, 1.96);
+
+    \node[font=\rmfamily\bfseries\small, text=slateText] at (0, 1.58)
+        {Unbound};
+
+    % Binder B with tethered masking latch folded over paratope
+    \pic at (-1.56, -0.20) {binder blob};
+    \draw[line width=1.25pt, draw=slateDraw!85!binderDraw, line cap=round]
+        (-1.66, 0.45) .. controls (-1.42, 0.78) and (-0.88, 0.68) .. (-0.76, 0.20);
+    \pic at (-0.76, -0.20) {latch closed};
+
+    % Neutral histidines tucked at latch-paratope interface
+    \pic at (-1.04, -0.02) {his0};
+    \pic at (-0.72, -0.34) {his0};
+
+    % Callout for masking latch (placed cleanly to the right of the linker arch)
+    \node[font=\rmfamily\scriptsize, text=slateText] at (-0.32, 0.98)
+        {Masking latch ($\text{His}^0$)};
+    \draw[->, line width=0.65pt, draw=slateDraw] (-0.46, 0.78) -- (-0.66, 0.24);
+
+    % Target T blocked from binding
+    \pic at (1.58, -0.20) {target blob};
+    \draw[-|, line width=1.05pt, draw=slateMuted] (0.82, -0.20) -- (-0.28, -0.20);
+    \node[font=\rmfamily\fontsize{6.2}{6.8}\selectfont, text=slateMuted, align=center]
+        at (0.28, 0.18) {Paratope\\[-1pt]masked};
+
+    % Bottom status pill
+    \node[fill=white, draw=slateDraw!65, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=2.8pt,
+          font=\rmfamily\scriptsize, text=slateMuted] at (0, -1.60)
+        {Closed latch blocks target access};
+\end{scope}
+
+% ==================== CENTER TRANSITION ====================
+\draw[->, line width=1.6pt, draw=protonDraw] (-0.84, -0.08) -- (0.84, -0.08);
+\node[font=\rmfamily\bfseries\scriptsize, text=slateText] at (0, 0.36)
+    {Lower pH};
+\pic at (-0.34, -0.54) {hplus};
+\node[font=\rmfamily\bfseries\scriptsize, text=protonDraw!90!black, anchor=west]
+    at (-0.08, -0.54) {$+2\text{H}^+$};
+
+% ==================== RIGHT PANEL: BOUND (PARATOPE REVEALED & BOUND) ====================
+\begin{scope}[shift={(4.32, -0.12)}]
+    \filldraw[fill=lowPhBg, draw=lowPhBorder, rounded corners=8pt, line width=1.0pt]
+        (-3.20, -2.02) rectangle (3.20, 1.96);
+
+    \node[font=\rmfamily\bfseries\small, text=binderDraw!90!black] at (0, 1.58)
+        {Bound};
+
+    % Docked Binder B and Target T
+    \pic at (-0.56, -0.34) {binder blob};
+    \pic at ( 0.68, -0.34) {target blob};
+
+    % Flexible linker + swung-open latch above-left of B
+    \draw[line width=1.25pt, draw=slateDraw!85!binderDraw, line cap=round]
+        (-0.74, 0.31) .. controls (-0.98, 0.72) and (-1.42, 0.80) .. (-1.80, 0.68);
+    \pic at (-2.12, 0.60) {latch open};
+
+    % Protonated His+ badges repelling latch away from B
+    \pic at (-1.80, 0.42) {hplus};
+    \pic at (-0.46, 0.22) {hplus};
+    \draw[<->, densely dashed, line width=1.0pt, draw=repelRed]
+        (-1.52, 0.38) -- (-0.74, 0.26);
+
+    % Single clean curved motion arrow showing latch swinging open + label cleanly inside box
+    \draw[->, line width=0.90pt, draw=protonDraw, dashed]
+        (-0.14, 0.38) to[bend right=24] (-1.68, 0.78);
+    \node[font=\rmfamily\bfseries\scriptsize, text=protonDraw!90!black,
+          inner xsep=0pt, anchor=west]
+        at (0.08, 0.68) {Latch swings open};
+
+    % Bottom status pill
+    \node[fill=binderFill, draw=binderDraw, rounded corners=4pt, line width=0.85pt,
+          inner xsep=8pt, inner ysep=2.8pt,
+          font=\rmfamily\bfseries\scriptsize, text=binderDraw!90!black] at (0, -1.60)
+        {Revealed paratope engages target};
+\end{scope}
+
+\end{tikzpicture}
