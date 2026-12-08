@@ -59,7 +59,7 @@ in response to a small shift in pH.
 Because different tissues and cellular compartments maintain distinct pH levels,
 engineering pH sensitivity lets protein therapeutics act selectively where needed: 
 potentially avoiding unwanted effects in healthy tissue
-or releasing cargo inside cells so the binder can be recycled.
+or releasing cargo inside cells to enable binder recycling or cargo delivery.
 In this post, we walk through the biophysics of pH-dependent binding: 
 starting with intuitive rational design mechanisms, 
 moving to a first-principles derivation of a scoring function for acid-on and acid-off binders, 
@@ -76,7 +76,8 @@ pH-dependent binding ran in two opposite directions:
     while showing little or no binding at normal physiological pH 7.4.
     \item \textbf{Acid-off (TNF-$\alpha$ and TfR1):} design binders that bind tightly
     at physiological pH 7.4, then release their target and recycle
-    upon entering the more acidic environment of the early endosome.
+    upon entering the acidic early endosome thereby allowing the binder to recycle (TNF-$\alpha$) or
+ dissociate from the receptor for intracellular delivery and transcytosis (TfR1).
 \end{itemize}
 
 \section{How pH affects protonation and binding}
@@ -90,14 +91,12 @@ Because protons carry a positive charge,
 they can bind to specific sites on a protein called ionisable sites.
 When one of these sites binds a proton, it becomes ``protonated'',
 shifting the electrostatic charge of that site
-to be more positive (or less negative).
-In short: lower pH means a more acidic solution, more free protons,
-and more protonated sites on the protein (Figure~\ref{fig:ph-comparison}).
-Whether a particular site is protonated at a given pH
-depends on its local atomic environment,
-but seven amino-acid side chains
+to be more positive (or less negative) (Figure~\ref{fig:ph-comparison}).
+Seven amino-acid side chains
 (aspartate, glutamate, histidine, cysteine, tyrosine, lysine, and arginine)
 are capable of changing their protonation state in response to pH.
+Whether a particular site is protonated at a given pH
+depends on its local atomic environment.
 
 \begin{figure}[!htbp]
     \centering
@@ -127,7 +126,7 @@ produce the largest shifts in protonation.
 Looking at the reference $\text{p}K_a$ values for the seven ionisable side chains
 (Figure~\ref{fig:sidechain-protonation}),
 six out of seven lie far outside our operating window of pH 6.5 to 7.4,
-so moving between pH 7.4 and pH 6.5 leaves their protonation essentially unchanged.
+so in isolation, moving between pH 7.4 and pH 6.5 leaves their protonation essentially unchanged.
 
 \begin{figure}[!htbp]
     \centering
@@ -145,6 +144,9 @@ with a reference $\text{p}K_a$ of 6.5,
 stepping from physiological pH 7.4 down to pH 6.5 increases its protonation probability
 from $\sim$11\% to 50\%, and this $4.5$-fold change in protonation makes histidine
 a natural building block for a pH switch.
+Still, these are only reference values: in folded proteins, local structure and electrostatics
+can shift a site's $\text{p}K_a$ by $\pm 1\text{--}3$ units (and occasionally more),
+which can pull other side chains into the switching window.
 
 \begin{figure}[!htbp]
     \centering
@@ -227,7 +229,7 @@ with the free-energy difference between two states determining how strongly one 
     \centering
     \resizebox{0.64\textwidth}{!}{\input{figures/fig_1d_energy_landscape.tex}}
     \caption{%
-        A 1D free-energy landscape with a higher-energy state and a lower-energy state.
+        A conceptual 1D free-energy landscape with a higher-energy state and a lower-energy state.
         Although thermal motion constantly jostles molecules between wells,
         more molecules populate the lower-energy state at equilibrium.%
     }
@@ -341,12 +343,19 @@ a site whose $\text{p}K_a$ shifts upward on binding ($\text{p}K_{a,i}^{B} > \tex
 adds a positive term (favouring acid-on binding),
 a site whose $\text{p}K_a$ shifts downward ($\text{p}K_{a,i}^{B} < \text{p}K_{a,i}^{U}$) adds a negative term (favouring acid-off release),
 and any site that stays permanently protonated or permanently deprotonated across both pH values contributes essentially zero.
-When summed over every ionisable group, our score $S$ equals the predicted log-ratio of apparent affinities,
+When summed over every ionisable group, our score $S$ equals the predicted log-ratio of apparent affinities at our two pH levels,
 $\log_{10}\!\bigl[K_d(\text{pH}_{\text{high}}) / K_d(\text{pH}_{\text{low}})\bigr]$.
 So $S = +1$ corresponds to
 a $10$-fold tighter apparent $K_d$ at $\text{pH}_{\text{low}}$ than at $\text{pH}_{\text{high}}$,
 and for acid-off designs we simply rank candidates by $-S$.
 See Appendix~\ref{app:propka-score} for the full derivation of $S$ (Eq.~\eqref{eq:acid_on_score}) and the worked numerical example.
+
+One important limitation of this scoring approach is that it assumes rigid structures:
+it only compares $\text{p}K_a$ shifts between a single bound conformation and the corresponding unbound coordinates.
+As a result, it cannot account for pH-dependent binding driven by large conformational changes such as
+the \emph{revealed paratope} latch-opening mechanism or \emph{double-histidine binder destabilisation}
+(partial unfolding of the binder core) from our intuitive strategies above.
+Capturing those mechanisms would require modelling alternative pH-dependent conformational states explicitly.
 
 \section{Benchmarking PROPKA on historical binding data}
 

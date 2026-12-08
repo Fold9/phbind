@@ -11,3 +11,5 @@ blogpost/*.fls
 blogpost/*.log
 blogpost/*.out
 blogpost/*.synctex.gz
+blogpost/figures/dark_twitter/
+blogpost/figures/render_dark_twitter_figures.py
